@@ -17,7 +17,7 @@ import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = "attributesetteritem", bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ItemEvents {
-
+//teste
     private ItemEvents() {}
 
     @SubscribeEvent

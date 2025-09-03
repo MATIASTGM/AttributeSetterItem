@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "br.com.matiastgm.attributesetteritem.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "AttributeSetterItem.refmap.json",
+  "mixins": [
+
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

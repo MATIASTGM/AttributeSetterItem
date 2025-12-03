@@ -19,6 +19,8 @@ public class ItemHandler {
         ResourceLocation item = ResourceLocationArgument.getId(ctx, "item");
         double v = getDouble(ctx, "value");
         boolean ok = ItemOverrides.setBaseDamage(src.getServer(), item, v);
+
+
         return ok ? ok(src, "Dano base", item, v) : fail(src, "Dano base", item);
     }
 
@@ -27,6 +29,8 @@ public class ItemHandler {
         ResourceLocation item = ResourceLocationArgument.getId(ctx, "item");
         double v = getDouble(ctx, "value");
         boolean ok = ItemOverrides.setAttackSpeed(src.getServer(), item, v);
+
+
         return ok ? ok(src, "Velocidade de ataque", item, v) : fail(src, "Velocidade de ataque", item);
     }
 
@@ -35,6 +39,8 @@ public class ItemHandler {
         ResourceLocation item = ResourceLocationArgument.getId(ctx, "item");
         int max = getInteger(ctx, "value");
         boolean ok = ItemOverrides.setMaxDurability(src.getServer(), item, max);
+
+
         return ok ? ok(src, "Durabilidade máxima", item, max) : fail(src, "Durabilidade máxima", item);
     }
 
@@ -43,6 +49,8 @@ public class ItemHandler {
         ResourceLocation item = ResourceLocationArgument.getId(ctx, "item");
         double v = getDouble(ctx, "value");
         boolean ok = ItemOverrides.setArmor(src.getServer(), item, v);
+
+
         return ok ? ok(src, "Armadura", item, v) : fail(src, "Armadura", item);
     }
 
@@ -51,6 +59,8 @@ public class ItemHandler {
         ResourceLocation item = ResourceLocationArgument.getId(ctx, "item");
         double v = getDouble(ctx, "value");
         boolean ok = ItemOverrides.setArmorToughness(src.getServer(), item, v);
+
+
         return ok ? ok(src, "Tenacidade da armadura", item, v) : fail(src, "Tenacidade da armadura", item);
     }
 
@@ -59,6 +69,8 @@ public class ItemHandler {
         var src = ctx.getSource();
         ResourceLocation item = ResourceLocationArgument.getId(ctx, "item");
         boolean ok = ItemOverrides.removeBaseDamage(src.getServer(), item);
+
+
         return ok ? removed(src, "Dano base", item) : fail(src, "Dano base", item);
     }
 
@@ -66,6 +78,8 @@ public class ItemHandler {
         var src = ctx.getSource();
         ResourceLocation item = ResourceLocationArgument.getId(ctx, "item");
         boolean ok = ItemOverrides.removeAttackSpeed(src.getServer(), item);
+
+
         return ok ? removed(src, "Velocidade de ataque", item) : fail(src, "Velocidade de ataque", item);
     }
 
@@ -73,6 +87,8 @@ public class ItemHandler {
         var src = ctx.getSource();
         ResourceLocation item = ResourceLocationArgument.getId(ctx, "item");
         boolean ok = ItemOverrides.removeMaxDurability(src.getServer(), item);
+
+
         return ok ? removed(src, "Durabilidade máxima", item) : fail(src, "Durabilidade máxima", item);
     }
 
@@ -80,6 +96,8 @@ public class ItemHandler {
         var src = ctx.getSource();
         ResourceLocation item = ResourceLocationArgument.getId(ctx, "item");
         boolean ok = ItemOverrides.removeArmor(src.getServer(), item);
+
+
         return ok ? removed(src, "Armadura", item) : fail(src, "Armadura", item);
     }
 
@@ -87,6 +105,8 @@ public class ItemHandler {
         var src = ctx.getSource();
         ResourceLocation item = ResourceLocationArgument.getId(ctx, "item");
         boolean ok = ItemOverrides.removeArmorToughness(src.getServer(), item);
+
+
         return ok ? removed(src, "Tenacidade da armadura", item) : fail(src, "Tenacidade da armadura", item);
     }
 
@@ -96,10 +116,12 @@ public class ItemHandler {
         var ids = ItemOverrides.allItems().stream().sorted(ResourceLocation::compareNamespaced).toList();
         if (ids.isEmpty()) {
             src.sendSuccess(() -> Component.literal("Nenhum item com override."), false);
+
             return 0;
         }
         src.sendSuccess(() -> Component.literal("Itens com override (" + ids.size() + "):"), false);
         for (var id : ids) src.sendSuccess(() -> Component.literal(" - " + id), false);
+
         return ids.size();
     }
 
@@ -107,6 +129,7 @@ public class ItemHandler {
         var src = ctx.getSource();
         ItemOverrides.loadAll(src.getServer());
         src.sendSuccess(() -> Component.literal("Overrides recarregados dos arquivos."), true);
+
         return 1;
     }
 
@@ -125,6 +148,7 @@ public class ItemHandler {
     private static int ok(CommandSourceStack src, String what, ResourceLocation id, double v) {
         if (!itemExists(id)) {
             src.sendFailure(Component.literal("Item não existe: " + id));
+
             return 0;
         }
         src.sendSuccess(() -> Component.literal(what + " de " + id + " definido para " + v), true);

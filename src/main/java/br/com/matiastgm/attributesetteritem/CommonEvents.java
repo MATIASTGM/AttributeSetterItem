@@ -2,11 +2,12 @@ package br.com.matiastgm.attributesetteritem;
 
 import br.com.matiastgm.attributesetteritem.item.ItemOverrides;
 import br.com.matiastgm.attributesetteritem.item.command.ItemCommands;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
@@ -18,6 +19,12 @@ public final class CommonEvents {
         AttributeSetterItem.LOGGER.info("[{}] Overrides carregados do disco.",
                 AttributeSetterItem.MODID);
     }
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent e){
+        if (e.getEntity() instanceof ServerPlayer sp) {
+        }
+    }
+
 
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent evt) {
